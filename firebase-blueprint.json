@@ -1,0 +1,527 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product item available on UtsavKart marketplace.",
+      "type": "object",
+      "properties": {
+        "sku": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Electronics",
+            "Audio",
+            "Fashion",
+            "Watches",
+            "Home & Decor",
+            "Cameras",
+            "Beauty"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1800
+        },
+        "price": {
+          "type": "number",
+          "description": "Selling price in INR."
+        },
+        "mrp": {
+          "type": "number",
+          "description": "Maximum retail price in INR."
+        },
+        "stock": {
+          "type": "number",
+          "description": "Available units in stock."
+        },
+        "ratingAvg": {
+          "type": "number",
+          "description": "Average star rating from 0 to 5."
+        },
+        "reviewCount": {
+          "type": "number",
+          "description": "Total number of customer reviews."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "fallbackTone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "sellerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "warranty": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "highlights": {
+          "type": "array",
+          "description": "Up to 6 concise bullet highlights."
+        },
+        "specs": {
+          "type": "object",
+          "description": "Key-value technical specification map."
+        },
+        "isFlashDeal": {
+          "type": "boolean"
+        },
+        "flashDealEndsAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "sku",
+        "title",
+        "brand",
+        "category",
+        "description",
+        "price",
+        "mrp",
+        "stock",
+        "ratingAvg",
+        "reviewCount",
+        "imageUrl",
+        "sellerName",
+        "isFlashDeal",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer rating and review for a product.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "number"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000
+        },
+        "verifiedPurchase": {
+          "type": "boolean"
+        },
+        "helpfulCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "productId",
+        "authorId",
+        "authorName",
+        "rating",
+        "title",
+        "comment",
+        "verifiedPurchase",
+        "helpfulCount",
+        "createdAt"
+      ]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Customer question and optional store answer for a product.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "askerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "askerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "question": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400
+        },
+        "answer": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "answeredBy": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "productId",
+        "askerId",
+        "askerName",
+        "question",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount code managed by store administrators.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 140
+        },
+        "discountType": {
+          "type": "string",
+          "enum": ["percent", "flat"]
+        },
+        "value": {
+          "type": "number"
+        },
+        "minCartValue": {
+          "type": "number"
+        },
+        "maxDiscount": {
+          "type": "number"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "code",
+        "description",
+        "discountType",
+        "value",
+        "minCartValue",
+        "maxDiscount",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile containing PII and saved addresses.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 15
+        },
+        "addresses": {
+          "type": "array",
+          "description": "Up to 5 saved shipping addresses."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "displayName", "email", "addresses", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Individual product entry inside a user's persistent cart.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "brand": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "price": {
+          "type": "number"
+        },
+        "mrp": {
+          "type": "number"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "productId",
+        "title",
+        "price",
+        "mrp",
+        "quantity",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order record with payment details, shipping address, and fulfillment status.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "customerEmail": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "shippingAddress": {
+          "type": "object"
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of up to 25 ordered line items."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["UPI", "COD", "CARD"]
+        },
+        "paymentRef": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "couponCode": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "mrpSavings": {
+          "type": "number"
+        },
+        "couponDiscount": {
+          "type": "number"
+        },
+        "deliveryFee": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "placed",
+            "confirmed",
+            "shipped",
+            "out_for_delivery",
+            "delivered",
+            "return_requested",
+            "return_approved",
+            "returned",
+            "cancelled"
+          ]
+        },
+        "returnReason": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "returnNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "returnRefundMethod": {
+          "type": "string",
+          "enum": ["ORIGINAL", "UPI", "STORE_CREDIT"]
+        },
+        "returnRequestedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "estimatedDelivery": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "ownerId",
+        "customerName",
+        "customerEmail",
+        "shippingAddress",
+        "items",
+        "paymentMethod",
+        "subtotal",
+        "mrpSavings",
+        "couponDiscount",
+        "deliveryFee",
+        "totalAmount",
+        "status",
+        "estimatedDelivery",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit administrator UID allowlist entry.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable catalog products managed exclusively by admins."
+    },
+    "/products/{productId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Product customer ratings and reviews."
+    },
+    "/products/{productId}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "Customer Q&A entries under each product."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Storewide discount coupons read during checkout and managed by admins."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and saved shipping addresses (owner or admin only)."
+    },
+    "/users/{userId}/cart/{itemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Persistent per-user shopping cart items (owner only)."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing PII shipping addresses (owner or admin only)."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator UID allowlist."
+    }
+  }
+}

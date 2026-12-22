@@ -1,0 +1,6 @@
+{
+  "name": "G Kart",
+  "description": "Full-stack festive e-commerce marketplace with a separated Node/Express REST API and React storefront, powered by Firebase Firestore, INR UPI/COD checkout, pincode delivery checks, flash deals, coupons, verified reviews, Q&A, order tracking, and an Admin Dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
