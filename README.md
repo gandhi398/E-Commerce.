@@ -11,8 +11,8 @@ Click **Demo login** in the header.
 
 | Field | Value |
 |---|---|
-| User ID | YOUR-DEMO-EMAIL |
-| Password | Shared privately with the evaluator |
+| User ID | gandhiramakrishnan398+mentor@gmail.com |
+| Password | 123456789 |
 | Role | Admin |
 
 ## Features
