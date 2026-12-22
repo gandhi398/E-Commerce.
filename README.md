@@ -3,8 +3,8 @@
 A full-stack online store , with product browsing, cart, checkout, order management and an admin dashboard.
 
 ## Live demo
-- Website: https://YOUR-FRONTEND.onrender.com
-- API health check: https://YOUR-BACKEND.vercel.app/api/health
+- Website: https://g-kart.onrender.com
+- API health check: https://g-kart-dusky.vercel.app/api/health
 
 ## Demo login (for evaluation)
 Click **Demo login** in the header.
