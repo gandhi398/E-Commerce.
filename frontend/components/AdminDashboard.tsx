@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { downloadInventoryReport, downloadOrdersReport, downloadSalesReport } from '../lib/pdf';
 import {
   AlertTriangle,
   Database,
@@ -347,6 +348,23 @@ export function AdminDashboard() {
               <Database className="w-4 h-4" />
               {seeding ? 'Syncing Firestore...' : 'Sync Flagship Items to Firestore'}
             </button>
+          )}          {tab === 'inventory' && (
+            <button type="button" onClick={() => void downloadInventoryReport(products)}
+              className="px-4 py-2 border border-[#E5E2DC] bg-white text-xs font-semibold rounded-lg cursor-pointer">
+              Download Inventory PDF
+            </button>
+          )}
+          {tab === 'orders' && (
+            <>
+              <button type="button" onClick={() => void downloadOrdersReport(orders)}
+                className="px-4 py-2 border border-[#E5E2DC] bg-white text-xs font-semibold rounded-lg cursor-pointer">
+                Download Orders PDF
+              </button>
+              <button type="button" onClick={() => void downloadSalesReport(orders)}
+                className="px-4 py-2 border border-[#E5E2DC] bg-white text-xs font-semibold rounded-lg cursor-pointer">
+                Download Sales PDF
+              </button>
+            </>
           )}
           {tab === 'inventory' && (
             <button

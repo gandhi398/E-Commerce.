@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { CheckCircle2, Package, RotateCcw, XCircle } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { downloadInvoice } from '../lib/pdf';
 import {
   cancelMyOrder,
   fetchMyOrders,
@@ -401,6 +402,13 @@ export function OrdersView() {
                     </span>
 
                     <div className="flex items-center gap-4">
+                      <button
+                        type="button"
+                        onClick={() => void downloadInvoice(order)}
+                        className="text-[#E66A00] hover:underline font-semibold cursor-pointer"
+                      >
+                        Download Invoice (PDF)
+                      </button>
                       {(order.status === 'placed' || order.status === 'confirmed') && (
                         <button
                           type="button"
