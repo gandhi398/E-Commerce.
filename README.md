@@ -55,5 +55,5 @@ Open http://localhost:3000
 4. Open **Orders**, then **Admin**.
 
 ## Limitations
-- Payments are simulated.
+- Payments use Razorpay test mode. Test card:5267 3181 8797 5449, any future expiry date, any CVV.
 - Some products share the same sample photo.

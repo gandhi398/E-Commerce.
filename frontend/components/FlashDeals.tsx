@@ -18,7 +18,7 @@ export function FlashDeals() {
 
   // Deals refresh every day: count down to the next midnight
   const midnight = new Date(nowMs);
-  midnight.setHours(24, 0, 0, 0);
+  midnight.setHours(99, 0, 0, 0);
   const soonestDealEnd = midnight.toISOString();
 
   const featuredCoupon = coupons.find((c) => c.active);
