@@ -49,11 +49,11 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 w-full bg-[#141416] text-white shadow-sm">
       {!promoDismissed && (
-        <div className="bg-[#E66A00] text-white text-xs h-8 px-4 flex items-center justify-center relative">
+        <div className="bg-[#E66A00] text-white text-xs h-8 px-10 flex items-center justify-center relative">
           <button
             type="button"
             onClick={copyCoupon}
-            className="hover:underline underline-offset-2 font-medium truncate cursor-pointer"
+           className="hover:underline underline-offset-2 font-medium truncate min-w-0 cursor-pointer"
           >
             Festive Season Offer: Extra 10% off above ₹2,000 with code{' '}
             <span className="font-mono font-semibold">FESTIVE10</span> · Free delivery above ₹999

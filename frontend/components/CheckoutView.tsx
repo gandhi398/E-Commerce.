@@ -1,10 +1,10 @@
+import { payWithRazorpay } from '../lib/razorpay';
 import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
   CreditCard,
   Lock,
-  Smartphone,
   Wallet,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -41,9 +41,8 @@ export function CheckoutView() {
   const [pincode, setPincode] = useState('');
   const [saveAddress, setSaveAddress] = useState(true);
 
-  const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'COD' | 'CARD'>('UPI');
+  const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'COD' | 'CARD'>('CARD');
   const [upiId, setUpiId] = useState('');
-  const [cardLast4, setCardLast4] = useState('');
 
   const [pricing, setPricing] = useState<PricingBreakdown | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -212,6 +211,18 @@ export function CheckoutView() {
         pincode: pincode.trim(),
       };
 
+      let razorpayPaymentId = '';
+      if (paymentMethod === 'CARD') {
+        razorpayPaymentId = await payWithRazorpay({
+          items: cart.map((i) => ({ productId: i.productId, price: i.price, mrp: i.mrp, quantity: i.quantity })),
+          couponCode: appliedCoupon?.code || '',
+          pincode: pincode.trim(),
+          name: fullName.trim(),
+          email: user.email || '',
+          phone: phone.trim(),
+        });
+      }
+
       const orderPayload = {
         orderNumber: createOrderNumber(),
         ownerId: user.uid,
@@ -221,7 +232,7 @@ export function CheckoutView() {
         items: cart.map((c) => ({
           productId: c.productId,
           title: c.title,
-          brand: c.brand || 'UtsavKart',
+          brand: c.brand || 'G Kart',
           price: c.price,
           mrp: c.mrp,
           quantity: c.quantity,
@@ -232,7 +243,7 @@ export function CheckoutView() {
           paymentMethod === 'UPI'
             ? upiId.trim()
             : paymentMethod === 'CARD'
-            ? `Card ending ${cardLast4.replace(/\D/g, '').slice(-4) || '4242'}`
+            ? `Razorpay Test · ${razorpayPaymentId}`
             : 'Pay on Delivery',
         couponCode: authoritative.couponApplied || undefined,
         subtotal: authoritative.subtotal,
@@ -261,8 +272,13 @@ export function CheckoutView() {
       setConfirmed(true);
       pushToast('success', `Order ${orderPayload.orderNumber} placed!`);
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }  catch (err) {
-      setFormError(err instanceof Error ? err.message : String(err));
+    } catch (err) {
+      setFormError(
+        err instanceof Error && err.message.startsWith('Payment')
+          ? err.message
+          : 'Could not place your order. Please verify your details and try again.'
+      );
+    } finally {
       setSubmitting(false);
     }
   };
@@ -394,11 +410,10 @@ export function CheckoutView() {
             <h2 className="font-display text-lg font-bold text-[#18181B]">
               2. Payment Method
             </h2>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 gap-3">
               {[
-                { key: 'UPI' as const, label: 'UPI', icon: Smartphone },
                 { key: 'COD' as const, label: 'Cash on Delivery', icon: Wallet },
-                { key: 'CARD' as const, label: 'Card (Demo)', icon: CreditCard },
+                { key: 'CARD' as const, label: 'Pay Online (Razorpay Test)', icon: CreditCard },
               ].map((opt) => {
                 const Icon = opt.icon;
                 const active = paymentMethod === opt.key;
@@ -420,24 +435,6 @@ export function CheckoutView() {
               })}
             </div>
 
-            {paymentMethod === 'UPI' && (
-              <div className="pt-2 space-y-2">
-                <label className="block text-xs font-semibold text-[#18181B]">
-                  Enter UPI ID (Google Pay, PhonePe, Paytm, BHIM)
-                </label>
-                <input
-                  type="text"
-                  value={upiId}
-                  onChange={(e) => setUpiId(e.target.value)}
-                  placeholder="yourname@oksbi"
-                  className="w-full px-3 py-2.5 border border-[#E5E2DC] rounded-lg text-sm font-mono outline-none focus:border-[#E66A00]"
-                />
-                <p className="text-xs text-[#71717A]">
-                  Demo checkout: no real money will be charged.
-                </p>
-              </div>
-            )}
-
             {paymentMethod === 'COD' && (
               <p className="pt-2 text-xs text-[#52525B]">
                 Pay with cash or UPI QR at your doorstep when your package arrives.
@@ -445,22 +442,11 @@ export function CheckoutView() {
             )}
 
             {paymentMethod === 'CARD' && (
-              <div className="pt-2 space-y-2">
-                <label className="block text-xs font-semibold text-[#18181B]">
-                  Last 4 digits (Demo Reference)
-                </label>
-                <input
-                  type="text"
-                  maxLength={4}
-                  value={cardLast4}
-                  onChange={(e) => setCardLast4(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                  placeholder="4242"
-                  className="w-full px-3 py-2.5 border border-[#E5E2DC] rounded-lg text-sm font-mono outline-none focus:border-[#E66A00]"
-                />
-                <p className="text-xs text-[#71717A]">
-                  Simulated card payment — never enter real card numbers.
-                </p>
-              </div>
+              <p className="pt-2 text-xs text-[#52525B]">
+                You will pay securely in the Razorpay window using a card, UPI or netbanking.
+                This is Razorpay test mode, so no real money is charged.
+                Test card: 5267 3181 8797 5449, any future expiry and any CVV. Test UPI ID: success@razorpay.
+              </p>
             )}
           </div>
         </div>

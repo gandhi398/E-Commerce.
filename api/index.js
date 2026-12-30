@@ -2,6 +2,7 @@
 import express from "express";
 
 // backend/routes/api.ts
+import { createHmac, timingSafeEqual } from "node:crypto";
 import { Router } from "express";
 
 // backend/data/catalog.ts
@@ -959,6 +960,50 @@ apiRouter.post("/pricing/calculate", (req, res) => {
   const coupon = couponCode ? availableCoupons.find((c) => c.code === couponCode) || null : null;
   const breakdown = calculateOrderPricing(items, coupon, pincode || void 0);
   res.json({ breakdown });
+});
+apiRouter.post("/payments/razorpay/order", async (req, res) => {
+  const keyId = process.env.RAZORPAY_KEY_ID;
+  const keySecret = process.env.RAZORPAY_KEY_SECRET;
+  if (!keyId || !keySecret) {
+    res.status(500).json({ message: "Payment gateway is not configured." });
+    return;
+  }
+  const items = Array.isArray(req.body?.items) ? req.body.items : [];
+  const couponCode = String(req.body?.couponCode || "").trim().toUpperCase();
+  const coupon = couponCode ? SEED_COUPONS.find((c) => c.code === couponCode) || null : null;
+  const breakdown = calculateOrderPricing(items, coupon, String(req.body?.pincode || "") || void 0);
+  const amount = Math.round(Number(breakdown.totalAmount) * 100);
+  if (!items.length || !Number.isFinite(amount) || amount < 100) {
+    res.status(400).json({ message: "Invalid order amount." });
+    return;
+  }
+  const rzp = await fetch("https://api.razorpay.com/v1/orders", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Basic " + Buffer.from(`${keyId}:${keySecret}`).toString("base64")
+    },
+    body: JSON.stringify({ amount, currency: "INR", receipt: `rcpt_${Date.now()}` })
+  });
+  const data = await rzp.json();
+  if (!rzp.ok) {
+    res.status(502).json({ message: data?.error?.description || "Could not create payment order." });
+    return;
+  }
+  res.json({ keyId, orderId: data.id, amount: data.amount, currency: data.currency });
+});
+apiRouter.post("/payments/razorpay/verify", (req, res) => {
+  const keySecret = process.env.RAZORPAY_KEY_SECRET;
+  const { razorpay_order_id: orderId, razorpay_payment_id: paymentId, razorpay_signature: signature } = req.body || {};
+  if (!keySecret || !orderId || !paymentId || !signature) {
+    res.status(400).json({ verified: false, message: "Missing payment details." });
+    return;
+  }
+  const expected = createHmac("sha256", keySecret).update(`${orderId}|${paymentId}`).digest("hex");
+  const a = Buffer.from(expected);
+  const b = Buffer.from(String(signature));
+  const ok = a.length === b.length && timingSafeEqual(a, b);
+  res.status(ok ? 200 : 400).json({ verified: ok });
 });
 
 // backend/vercel.ts

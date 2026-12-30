@@ -16,10 +16,10 @@ export function FlashDeals() {
   const deals = products.filter((p) => p.isFlashDeal).slice(0, 4);
   if (deals.length === 0) return null;
 
-  const soonestDealEnd = deals
-    .map((d) => d.flashDealEndsAt)
-    .filter(Boolean)
-    .sort()[0];
+  // Deals refresh every day: count down to the next midnight
+  const midnight = new Date(nowMs);
+  midnight.setHours(24, 0, 0, 0);
+  const soonestDealEnd = midnight.toISOString();
 
   const featuredCoupon = coupons.find((c) => c.active);
 
